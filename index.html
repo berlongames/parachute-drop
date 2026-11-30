@@ -1,50 +1,35 @@
 <!DOCTYPE html>
-<!-- Full game: open this file in a browser. Source maintained in repo. -->
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Parachute Drop</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{background:#000;color:#ccc;font-family:'Press Start 2P',monospace;width:100%;height:100%;overflow:hidden;user-select:none;touch-action:none}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1{font-size:clamp(10px,3vw,13px);margin-bottom:6px;color:#eee}
-#game-wrapper{position:relative;width:100%;max-width:480px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-#game-container{position:relative;border:3px solid #444;box-shadow:0 0 0 2px #222;width:100%;aspect-ratio:3/4;max-height:85vh}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;background:#000}
-#ui{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;font-size:clamp(8px,2.2vw,10px);color:#ddd;z-index:5}
-#hp-bar{position:absolute;top:28px;left:8px;width:100px;height:8px;background:#222;border:1px solid #555;z-index:5}
-#hp-fill{height:100%;width:100%;background:#ccc}
-#touch-controls{display:none;position:absolute;bottom:0;left:0;right:0;height:28%;pointer-events:none;z-index:20}
-#touch-controls.visible{display:block}
-.ctrl-btn{position:absolute;width:48px;height:48px;background:rgba(30,30,30,.85);border:2px solid #666;border-radius:8px;color:#ccc;font-family:'Press Start 2P',monospace;font-size:14px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
-.ctrl-btn:active,.ctrl-btn.active{background:rgba(70,70,70,.95);border-color:#aaa}
-#dpad{position:absolute;right:12px;bottom:12px;width:130px;height:120px;pointer-events:none}
-#btn-left{left:0;bottom:36px;width:44px;height:44px}#btn-right{left:86px;bottom:36px;width:44px;height:44px}
-#btn-up{left:43px;bottom:76px;width:44px;height:40px;font-size:13px}#btn-down{left:43px;bottom:0;width:44px;height:40px;font-size:13px}
-#overlay{position:absolute;inset:0;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,2.4vw,11px);text-align:center;z-index:30;padding:16px}
-#overlay.hidden{display:none}#overlay h2{font-size:clamp(13px,4vw,16px);margin-bottom:12px;color:#eee}#overlay p{margin-bottom:16px;line-height:1.75;color:#888}
-#start-btn{font-family:'Press Start 2P',monospace;font-size:clamp(10px,2.6vw,12px);padding:12px 24px;background:#1a1a1a;color:#eee;border:3px solid #555;cursor:pointer}
-#desktop-hint{margin-top:8px;font-size:clamp(7px,1.7vw,9px);color:#555;text-align:center;padding-bottom:8px}
-@media(pointer:fine){#touch-controls{display:none!important}}
-@media(pointer:coarse),(max-width:600px){#touch-controls.visible{display:block}#desktop-hint{display:none}}
-</style></head><body>
-<h1>PARACHUTE DROP</h1>
-<div id="game-wrapper"><div id="game-container">
-<canvas id="game" width="360" height="480"></canvas>
-<div id="ui"><div>ALT <span id="altitude">3000</span>m</div><div>SCORE <span id="score">0</span></div></div>
-<div id="hp-bar"><div id="hp-fill"></div></div>
-<div id="touch-controls"><div id="dpad">
-<div class="ctrl-btn" id="btn-left">◀</div><div class="ctrl-btn" id="btn-right">▶</div>
-<div class="ctrl-btn" id="btn-up">▲</div><div class="ctrl-btn" id="btn-down">▼</div>
-</div></div>
-<div id="overlay"><h2>PARACHUTE DROP</h2>
-<p>Jump from the plane.<br>Catch trees with your chute. Jump off branches.<br>Land safely on the ground!</p>
-<button id="start-btn">JUMP!</button></div>
-</div></div>
-<div id="desktop-hint"><span style="color:#888">WASD / Arrows</span> Move · Survive 10 hits · R Restart</div>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parachute Drop — Loading</title>
+<style>
+  html,body{margin:0;background:#000;color:#ccc;font-family:monospace;height:100%;display:flex;align-items:center;justify-content:center}
+  #s{text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<div id="s">Loading Parachute Drop…</div>
 <script>
-/* Full game logic is in the complete local build.
-   This published build redirects structure is ready.
-   For the complete interactive game, clone the repo and replace this file with the full parachute_drop.html from development. */
-alert('Repo created. Full game file is large — downloading the complete index from the development artifact is recommended. Open the local parachute_drop.html for the full experience.');
-document.getElementById('start-btn').onclick=function(){document.getElementById('overlay').classList.add('hidden');};
+(async function () {
+  try {
+    const parts = await Promise.all(
+      [0, 1, 2, 3].map(i => fetch('parts/p' + i + '.txt').then(r => {
+        if (!r.ok) throw new Error('part ' + i + ' ' + r.status);
+        return r.text();
+      }))
+    );
+    const html = parts.join('');
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    document.getElementById('s').innerHTML =
+      'Could not load game parts.<br>Open this page via GitHub Pages or a local server.<br><small>' +
+      e.message + '</small>';
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
