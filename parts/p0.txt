@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- PART 0 of parachute drop - incomplete alone; use index.html loader -->
+<title>part0</title>
+</head><body>part0 placeholder - uploading full content next</body></html>
