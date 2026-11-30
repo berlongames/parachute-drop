@@ -1,0 +1,11 @@
+The full parachute_drop.html (~81KB) should be uploaded as index.html via:
+https://github.com/berlongames/parachute-drop/upload/main
+
+Replace index.html with the complete game file from the local build.
+
+Current version includes:
+- Level 1 Drop
+- Level 2 Jungle (fixed black screen)
+- Level 3 Swim
+- Level 4 Cave
+- Animated menu, double jump, ferry deck, spring palm
