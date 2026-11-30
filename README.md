@@ -1,39 +1,26 @@
 # Parachute Drop
 
-Black-and-white pixel game: parachute drop + jungle run.
+Black-and-white pixel game.
 
-**Repository:** https://github.com/berlongames/parachute-drop
-
-## Quick play (recommended)
-
-1. Download the latest full build: `parachute_drop.html` from your game folder.
-2. Upload it to this repo as **`index.html`** (replace existing):
-   - https://github.com/berlongames/parachute-drop/upload/main
-3. Optional: enable **Settings → Pages → Deploy from branch `main` / root**.
-
-Then open:
-- Repo file: `index.html`
-- Or Pages: `https://berlongames.github.io/parachute-drop/`
-
-## Current repo files
-
-| File | Purpose |
-|------|--------|
-| `index.html` | Loader (or full game once you upload it) |
-| `README.md` | This file |
-| `rebuild.py` | Join `parts/p*.txt` into `game.html` if you use split parts |
+**Repo:** https://github.com/berlongames/parachute-drop
 
 ## Levels
 
-1. **Drop** — plane jump, parachute, catch trees, land
-2. **Jungle** — walk/jump to cave, spring palm, ferry deck, double jump, archers
+1. **Drop** — parachute from the plane
+2. **Jungle** — walk & jump to 500m
+3. **Swim** — underwater 800m (sharks, squids)
+4. **Cave** — three paths to the exit
+
+## Publish full game
+
+The complete build is ~81KB. Easiest path:
+
+1. Open https://github.com/berlongames/parachute-drop/upload/main
+2. Upload your local `parachute_drop.html` as **`index.html`** (replace existing)
+3. Optional: Settings → Pages → branch `main` / root
 
 ## Controls
 
-- **WASD / Arrows** — move
-- **UP / W / Space** — jump (double jump in Level 2)
-- Mobile: **UP** left-middle, D-pad right
-
-## Note
-
-The complete game HTML is ~70KB. Upload `parachute_drop.html` renamed to `index.html` via the GitHub web UI for the full playable version on Pages.
+- WASD / Arrows — move
+- UP / W / Space — jump (double jump in jungle)
+- Mobile: UP left-middle, D-pad right

@@ -6,7 +6,7 @@
 <title>Parachute Drop — Loading</title>
 <style>
   html,body{margin:0;background:#000;color:#ccc;font-family:monospace;height:100%;display:flex;align-items:center;justify-content:center}
-  #s{text-align:center;font-size:14px}
+  #s{text-align:center;font-size:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -15,8 +15,8 @@
 (async function () {
   try {
     const parts = await Promise.all(
-      [0, 1, 2, 3].map(i => fetch('parts/p' + i + '.txt').then(r => {
-        if (!r.ok) throw new Error('part ' + i + ' ' + r.status);
+      [0,1,2,3,4].map(i => fetch('parts/p' + i + '.txt?v=2').then(r => {
+        if (!r.ok) throw new Error('part ' + i + ' missing (' + r.status + ')');
         return r.text();
       }))
     );
@@ -26,7 +26,8 @@
     document.close();
   } catch (e) {
     document.getElementById('s').innerHTML =
-      'Could not load game parts.<br>Open this page via GitHub Pages or a local server.<br><small>' +
+      'Upload the full game parts to <code>parts/p0.txt</code> … <code>p4.txt</code>.<br>' +
+      'Or replace this file with the full <code>parachute_drop.html</code>.<br><br><small>' +
       e.message + '</small>';
   }
 })();
